@@ -1,254 +1,41 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Weblock — Build websites with blocks</title>
-<meta name="description" content="Build real websites by connecting visual blocks. Live preview that matches your site exactly, an AI assistant, and live collaboration. Free for Windows.">
-<meta name="theme-color" content="#07070b">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Weblock — Build websites with blocks">
-<meta property="og:description" content="Visual blocks, a live preview that matches your site exactly, an AI assistant and live collaboration. Free for Windows.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307070b'/%3E%3Crect x='6' y='6' width='9' height='9' rx='2.5' fill='%234C97FF'/%3E%3Crect x='17' y='6' width='9' height='9' rx='2.5' fill='%239966FF'/%3E%3Crect x='6' y='17' width='9' height='9' rx='2.5' fill='%23FF6680'/%3E%3Crect x='17' y='17' width='9' height='9' rx='2.5' fill='%23FFAB19'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Webrick by Daniil Gumbar: build websites with blocks, no code</title>
+<meta name="description" content="A free visual block-based website builder with an AI assistant, by Daniil Gumbar.">
+<meta name="author" content="Daniil Gumbar">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="style.css">
-<script>document.documentElement.classList.add("js");</script>
 </head>
-<body id="top">
-
-<div class="bg" aria-hidden="true">
-  <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="gridfx"></span>
+<body>
+<nav><strong>Webrick</strong><a class="btn small dl" href="https://github.com/danikgumbar-spec/Weblock/releases/download/v1.0.1/Weblock.zip">Download</a></nav>
+<header class="hero">
+<div>
+<h1>Build your website brick by brick. <span class="grad">No code needed</span></h1>
+<p>Drag a block, change the text and color, hit Preview. Try it right now in the mini builder.</p>
+<a class="btn dl" href="https://github.com/danikgumbar-spec/Weblock/releases/download/v1.0.1/Weblock.zip">Download for free</a>
+<p class="note">ZIP from GitHub, version 1.0.1. Made by Daniil Gumbar.</p>
 </div>
-<a class="skip" href="#main">Skip to content</a>
-
-<!-- ───────────────────────── NAV ───────────────────────── -->
-<header class="nav" id="nav">
-  <div class="wrap nav-in">
-    <a class="brand" href="#top" aria-label="Home">
-      <span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-      <span data-brand>Weblock</span>
-    </a>
-    <nav class="links" aria-label="Main">
-      <a href="#features" data-i18n="navFeatures">Features</a>
-      <a href="#how" data-i18n="navHow">How it works</a>
-      <a href="#download" data-i18n="navDownload">Download</a>
-    </nav>
-    <div class="nav-right">
-      <button class="lang" id="languageToggle" type="button" aria-label="Switch to Russian">RU</button>
-      <a class="btn btn-primary btn-sm" href="#download" data-download data-i18n="navCta">Get BlockCode</a>
-      <button class="burger" id="mobileMenuButton" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Menu">☰</button>
-    </div>
-  </div>
-  <nav class="mobile" id="mobileNav" aria-label="Mobile">
-    <a href="#features" data-i18n="navFeatures">Features</a>
-    <a href="#how" data-i18n="navHow">How it works</a>
-    <a href="#download" data-i18n="navDownload">Download</a>
-  </nav>
+<div class="demo">
+<div class="chips"><button data-block="nav" style="--c:#FFAB19">Menu</button><button data-block="hero" style="--c:#4C97FF">Hero</button><button data-block="cards" style="--c:#59C059">Cards</button><button data-block="button" style="--c:#c0a0ff">Button</button></div>
+<div id="page" aria-live="polite"><p class="empty">Your website will appear here</p></div>
+<div class="status"><span id="status">Tap a block</span><button id="reset">Start over</button></div>
+</div>
 </header>
-
-<main id="main">
-
-<!-- ───────────────────────── HERO ───────────────────────── -->
-<section class="hero wrap" id="hero">
-  <p class="pill reveal"><span class="dot"></span><span data-i18n="eyebrow">Free · Made for Windows</span></p>
-  <h1 class="reveal" data-i18n-html="heroTitle">Build websites<br><span class="grad">with blocks.</span></h1>
-  <p class="hero-sub reveal" data-i18n="heroDesc">Snap visual blocks together and watch a real website appear. A live preview that matches your site exactly, an AI that actually understands, and a friend editing next to you.</p>
-  <div class="actions reveal">
-    <a class="btn btn-primary btn-lg" href="#download" data-download>
-      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3 5.5 10.5 4.4v7H3zM11.5 4.3 21 3v8.4h-9.5zM3 12.6h7.5v7L3 18.5zM11.5 12.6H21V21l-9.5-1.4z"/></svg>
-      <span data-i18n="heroCta">Download for Windows</span>
-    </a>
-    <a class="btn btn-ghost btn-lg" href="#features" data-i18n="heroSecondary">See what's inside</a>
-  </div>
-  <p class="note reveal" data-i18n="heroNote">Free to use · No account needed to start</p>
-
-  <!-- product mock-up -->
-  <div class="stage reveal" id="stage">
-    <div class="window" id="window">
-      <div class="titlebar">
-        <i class="d r"></i><i class="d y"></i><i class="d g"></i>
-        <span class="wtitle"><span data-brand>BlockCode</span></span>
-        <span class="livepill"><b></b><span data-i18n="live">Live</span></span>
-      </div>
-      <div class="wbody">
-        <aside class="pal" aria-hidden="true">
-          <span class="pal-h" data-i18n="blocks">BLOCKS</span>
-          <span class="chip c-blue"><i></i>Heading</span>
-          <span class="chip c-blue"><i></i>Paragraph</span>
-          <span class="chip c-violet"><i></i>Button</span>
-          <span class="chip c-pink"><i></i>Image</span>
-          <span class="chip c-amber"><i></i>Hero</span>
-          <span class="chip c-mint"><i></i>Card</span>
-          <span class="chip c-violet"><i></i>Gallery</span>
-        </aside>
-        <section class="canvas" aria-hidden="true">
-          <div class="blk b-amber"><i></i><b>Hero</b><em>Make room for ideas.</em></div>
-          <span class="link"></span>
-          <div class="blk b-blue"><i></i><b>Heading</b><em>Welcome to my site</em></div>
-          <span class="link"></span>
-          <div class="blk b-blue"><i></i><b>Paragraph</b><em>Made with blocks, in minutes…</em></div>
-          <span class="link"></span>
-          <div class="blk b-violet"><i></i><b>Button</b><em>Explore more</em></div>
-          <span class="cur cur1"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 3l15 7-6.5 2L10 19z" fill="currentColor"/></svg><em>Alice</em></span>
-          <span class="cur cur2"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 3l15 7-6.5 2L10 19z" fill="currentColor"/></svg><em>Bob</em></span>
-        </section>
-        <section class="pv" aria-hidden="true">
-          <span class="pal-h" data-i18n="preview">PREVIEW</span>
-          <div class="page">
-            <span class="kicker">NEW</span>
-            <h4 data-i18n-html="previewHeading">Make room<br>for ideas.</h4>
-            <p></p><p class="short"></p>
-            <span class="pbtn" data-i18n="previewButton">Explore more</span>
-          </div>
-          <span class="saved">✓ <span data-i18n="allChangesSaved">All changes saved</span></span>
-        </section>
-      </div>
-    </div>
-    <div class="float f-ai" aria-hidden="true"><span class="spark">✨</span><div><b data-i18n="fAiTitle">AI assistant</b><em data-i18n="fAiText">“Make it friendlier”</em></div></div>
-    <div class="float f-tip" aria-hidden="true"><span class="swatch"></span><div><b data-i18n="fTipTitle">Hover any block</b><em data-i18n="fTipText">See how it looks on the site</em></div></div>
-  </div>
+<section class="stats">
+<div><b>114</b>ready-made blocks</div>
+<div><b>8</b>interface languages</div>
+<div><b>$0</b>no plans or subscriptions</div>
 </section>
-
-<!-- ───────────────────────── MARQUEE ───────────────────────── -->
-<div class="marquee" aria-hidden="true">
-  <div class="track">
-    <span data-i18n="m1">Visual blocks</span><i>✦</i><span data-i18n="m2">Live Preview</span><i>✦</i><span data-i18n="m3">AI assistant</span><i>✦</i><span data-i18n="m4">Live collaboration</span><i>✦</i><span data-i18n="m5">Themes &amp; templates</span><i>✦</i><span data-i18n="m6">HTML export</span><i>✦</i><span data-i18n="m7">Publish online</span><i>✦</i><span data-i18n="m8">Phone preview</span><i>✦</i>
-    <span data-i18n="m1">Visual blocks</span><i>✦</i><span data-i18n="m2">Live Preview</span><i>✦</i><span data-i18n="m3">AI assistant</span><i>✦</i><span data-i18n="m4">Live collaboration</span><i>✦</i><span data-i18n="m5">Themes &amp; templates</span><i>✦</i><span data-i18n="m6">HTML export</span><i>✦</i><span data-i18n="m7">Publish online</span><i>✦</i><span data-i18n="m8">Phone preview</span><i>✦</i>
-  </div>
-</div>
-
-<!-- ───────────────────────── STATS ───────────────────────── -->
-<section class="stats wrap">
-  <div class="stat reveal"><b>120+</b><span data-i18n="s1">visual blocks</span></div>
-  <div class="stat reveal"><b>1:1</b><span data-i18n="s2">live preview</span></div>
-  <div class="stat reveal"><b>5</b><span data-i18n="s3">creators in one live session</span></div>
-  <div class="stat reveal"><b data-i18n="s4n">Free</b><span data-i18n="s4">no subscriptions</span></div>
-</section>
-
-<!-- ───────────────────────── FEATURES ───────────────────────── -->
-<section class="features wrap" id="features">
-  <div class="sec-head reveal">
-    <p class="eyebrow" data-i18n="featuresEyebrow">THE GOOD PARTS</p>
-    <h2 data-i18n-html="featuresTitle">Everything you need.<br><span class="muted">Nothing in the way.</span></h2>
-    <p class="lead" data-i18n="featuresIntro">A visual workspace that takes you from an idea to a real web page — and keeps the code one click away.</p>
-  </div>
-
-  <div class="bento">
-    <article class="card span3 reveal">
-      <div class="vis"><div class="minigrid" aria-hidden="true"></div></div>
-      <h3 data-i18n="c1Title">Blocks, not boilerplate.</h3>
-      <p data-i18n="c1Text">Over 120 blocks — headings, heroes, galleries, forms, pricing tables, animations, effects, sound. Snap them together instead of starting from an empty file.</p>
-    </article>
-
-    <article class="card span3 reveal">
-      <div class="vis"><div class="browser" aria-hidden="true"><div class="bar"><i></i><i></i><i></i><span></span></div><div class="bpage"><h5></h5><p></p><p class="short"></p><span class="bbtn"></span></div><div class="scan"></div></div></div>
-      <h3 data-i18n="c2Title">A preview that is the site.</h3>
-      <p data-i18n="c2Text">Live Preview renders the very same page your visitors will see — and updates while you type. No more guessing, no more clicking “Preview” again and again.</p>
-    </article>
-
-    <article class="card span2 reveal">
-      <div class="vis"><div class="aidemo" aria-hidden="true">
-        <div class="layer before" data-i18n="aiBefore">Avocadoes are grean and creamy.</div>
-        <div class="layer after" data-i18n="aiAfter">Avocados are green and creamy.</div>
-        <span class="aichip">✏ <span data-i18n="aiChip">Fix mistakes</span></span>
-      </div></div>
-      <h3 data-i18n="c3Title">An AI that understands.</h3>
-      <p data-i18n="c3Text">Ask it to build a whole page — or select one sentence and say “fix the mistakes”, “shorter”, “translate”. It works on the text you actually have.</p>
-    </article>
-
-    <article class="card span2 reveal">
-      <div class="vis"><div class="collab" aria-hidden="true">
-        <div class="cam camA"><span>Alice</span><i></i><i></i><i></i></div>
-        <div class="cam camB"><span>Bob</span><i></i><i></i><i></i></div>
-      </div></div>
-      <h3 data-i18n="c4Title">Build together, live.</h3>
-      <p data-i18n="c4Text">Share a code and edit the same project at the same time. You see the same blocks — each with your own camera, looking at different parts of the page.</p>
-    </article>
-
-    <article class="card span2 reveal">
-      <div class="vis"><div class="tipdemo" aria-hidden="true"><span class="tchip"><i></i>Hero</span><div class="tip"><span class="tbar"></span><span class="tline"></span><span class="tline s"></span><span class="tbtn"></span></div></div></div>
-      <h3 data-i18n="c5Title">Hover to see.</h3>
-      <p data-i18n="c5Text">Rest the mouse on any block and a tiny window shows exactly how it looks on the site, before you place it.</p>
-    </article>
-
-    <article class="card span3 reveal">
-      <div class="vis"><div class="swatches" aria-hidden="true"><span style="--c:#4C97FF"></span><span style="--c:#9966FF"></span><span style="--c:#FF6680"></span><span style="--c:#FFAB19"></span><span style="--c:#7ee0b0"></span><span style="--c:#22d3ee"></span><span style="--c:#f472b6"></span></div></div>
-      <h3 data-i18n="c6Title">Studio: themes &amp; templates.</h3>
-      <p data-i18n="c6Text">Restyle everything in one click with design themes, start from ready-made site templates, or share yours with the community.</p>
-    </article>
-
-    <article class="card span3 reveal">
-      <div class="vis"><pre class="codebox" aria-hidden="true"><code><span class="k">&lt;section</span> <span class="a">class</span>=<span class="s">"hero"</span><span class="k">&gt;</span>
-  <span class="k">&lt;h1&gt;</span>Make room for ideas.<span class="k">&lt;/h1&gt;</span>
-  <span class="k">&lt;a</span> <span class="a">href</span>=<span class="s">"#go"</span><span class="k">&gt;</span>Explore more<span class="k">&lt;/a&gt;</span>
-<span class="k">&lt;/section&gt;</span></code></pre></div>
-      <h3 data-i18n="c7Title">Your code. Your site.</h3>
-      <p data-i18n="c7Text">View and copy clean HTML, CSS and JavaScript, export the page, publish it with a shareable link, or scan a QR code to check it on your phone.</p>
-    </article>
-  </div>
-</section>
-
-<!-- ───────────────────────── HOW ───────────────────────── -->
-<section class="how wrap" id="how">
-  <div class="sec-head reveal">
-    <p class="eyebrow" data-i18n="howEyebrow">FROM IDEA TO WEB PAGE</p>
-    <h2 data-i18n-html="howTitle">Three steps.<br><span class="muted">That's all it takes.</span></h2>
-  </div>
-  <ol class="steps">
-    <li class="step reveal"><span class="num">1</span><h3 data-i18n="step1Title">Pick your blocks</h3><p data-i18n="step1Text">Find what you need in the block library and drop it on the canvas.</p></li>
-    <li class="step reveal"><span class="num">2</span><h3 data-i18n="step2Title">Shape the page</h3><p data-i18n="step2Text">Arrange, connect and style the blocks. The preview follows every change.</p></li>
-    <li class="step reveal"><span class="num">3</span><h3 data-i18n="step3Title">Preview &amp; publish</h3><p data-i18n="step3Text">Check it on any screen size, grab the code, or publish and share a link.</p></li>
-  </ol>
-</section>
-
-<!-- ───────────────────────── DOWNLOAD ───────────────────────── -->
-<section class="download wrap" id="download">
-  <div class="dl reveal">
-    <p class="eyebrow" data-i18n="dlEyebrow">YOUR NEXT IDEA STARTS HERE</p>
-    <h2 data-i18n-html="dlTitle">Ready to build<br><span class="grad">something great?</span></h2>
-    <p class="lead" data-i18n="dlText">Download {brand} for Windows and start creating in minutes.</p>
-    <a class="btn btn-primary btn-xl" id="downloadButton" href="#download">
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M3 5.5 10.5 4.4v7H3zM11.5 4.3 21 3v8.4h-9.5zM3 12.6h7.5v7L3 18.5zM11.5 12.6H21V21l-9.5-1.4z"/></svg>
-      <span data-i18n="dlCta">Download for Windows</span>
-    </a>
-    <p class="status" id="downloadStatus" role="status" aria-live="polite" data-i18n="dlStatus">Free download · Windows application</p>
-    <ul class="chips">
-      <li data-i18n="dlChip1">Windows</li><li data-i18n="dlChip2">Free</li><li data-i18n="dlChip3">.rar archive</li>
-    </ul>
-    <ol class="install">
-      <li><b>1</b><span data-i18n="dlStep1">Download the archive</span></li>
-      <li><b>2</b><span data-i18n="dlStep2">Extract it with WinRAR or 7-Zip</span></li>
-      <li><b>3</b><span data-i18n="dlStep3">Run the app and start building</span></li>
-    </ol>
-  </div>
-</section>
-
-<!-- ───────────────────────── FAQ ───────────────────────── -->
-<section class="faq wrap" id="faq">
-  <div class="sec-head reveal"><h2 data-i18n="faqTitle">Questions</h2></div>
-  <div class="faqlist reveal">
-    <details><summary data-i18n="q1">Is it really free?</summary><p data-i18n="a1">Yes. {brand} is free to use. An account is free too — you only need one for the AI assistant, live collaboration and community templates.</p></details>
-    <details><summary data-i18n="q2">Which systems does it run on?</summary><p data-i18n="a2">Windows, for now.</p></details>
-    <details><summary data-i18n="q3">Do I get the code?</summary><p data-i18n="a3">Yes. View, copy and export clean HTML, CSS and JavaScript. The site you build is yours to host anywhere.</p></details>
-    <details><summary data-i18n="q4">How do I install it?</summary><p data-i18n="a4">Download the archive, extract it with WinRAR or 7-Zip, then run the app.</p></details>
-    <details><summary data-i18n="q5">Windows warns about an unknown publisher. Is that normal?</summary><p data-i18n="a5">New apps that are not code-signed yet can trigger Windows SmartScreen. If you downloaded the file from this page, choose “More info”, then “Run anyway”.</p></details>
-  </div>
-</section>
-
-</main>
-
-<!-- ───────────────────────── FOOTER ───────────────────────── -->
-<footer class="footer">
-  <div class="wrap foot-in">
-    <div class="fbrand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b data-brand>BlockCode</b></div>
-    <p><span data-i18n="footerTagline">A visual space for web ideas.</span> <span class="dim" data-i18n="footerMade">Made for curious creators.</span></p>
-    <div class="flinks"><a id="contactLink" href="#" hidden data-i18n="contact">Contact</a><a href="#top" data-i18n="backTop">Back to top ↑</a></div>
-    <small>© <span id="year">2026</span> <span data-brand>BlockCode</span></small>
-  </div>
-</footer>
-
+<section><h2>From idea to website in one window</h2><div class="grid"><article class="wide" style="--c:#4C97FF"><h3>Snap it together</h3><p>Drag blocks and connect them, like in Scratch. The order of your blocks is the order on your site.</p></article><article class="wide" style="--c:#cba6f7"><h3>AI assistant</h3><p>Describe your idea in one sentence and the assistant builds or changes your site. Needs internet and a free account.</p></article><article class="" style="--c:#59C059"><h3>Live preview</h3><p>Edit and drag text right on the page.</p></article><article class="" style="--c:#FFAB19"><h3>Build together</h3><p>Invite a friend with a session code and work on one project in real time.</p></article><article class="" style="--c:#FF6680"><h3>Take your site anywhere</h3><p>Export to HTML, publish with a link, or generate a mobile app project.</p></article></div></section>
+<section><h2>Three steps to your site</h2>
+<ol><li>Download the archive and start Webrick.</li><li>Build a page from blocks or start from a Studio template.</li><li>Save it as HTML, or publish it and share the link.</li></ol></section>
+<section><h2>Questions and answers</h2><details><summary>Is it really free?</summary><p>Yes, the app has no plans or payments. You need an account for AI and publishing.</p></details><details><summary>Do I need to know how to code?</summary><p>No. If you do, you can add your own HTML, CSS and JavaScript blocks and view the code of any block.</p></details><details><summary>What needs internet?</summary><p>AI, sign-in, publishing and collaboration use a server. If it is asleep, the first connection can take up to a minute.</p></details><details><summary>Which languages are supported?</summary><p>English, Russian, Chinese, Spanish, French, German, Japanese and Korean.</p></details></section>
+<section class="final"><h2>Your first block is waiting</h2><p>That idea you put off until you learn to code can become a website today.</p><a class="btn dl" href="https://github.com/danikgumbar-spec/Weblock/releases/download/v1.0.1/Weblock.zip">Download Webrick</a></section>
+<footer>© 2026 Webrick. Created by Daniil Gumbar.</footer>
+<div id="bar"><span>Webrick is free</span><a class="btn small dl" href="https://github.com/danikgumbar-spec/Weblock/releases/download/v1.0.1/Weblock.zip">Download</a></div>
 <script src="script.js"></script>
 </body>
 </html>
