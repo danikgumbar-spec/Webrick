@@ -1,4 +1,4 @@
-const DOWNLOAD_URL = "https://github.com/danikgumbar-spec/Webrick/releases/download/v1.0.1/Webrick.zip";
+const DOWNLOAD_URL = "https://github.com/danikgumbar-spec/Webrick/releases/download/v1.0.1/Weblock.zip";
 
 const $ = (s) => document.querySelector(s);
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
